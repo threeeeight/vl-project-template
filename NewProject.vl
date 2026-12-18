@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="MEpFBK8hC55OIPOUPVmivP" LanguageVersion="2025.7.0" Version="0.128">
-  <NugetDependency Id="AiHx4su0D9zMUxCRL55HnG" Location="VL.CoreLib" Version="2025.7.0" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="MEpFBK8hC55OIPOUPVmivP" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="AiHx4su0D9zMUxCRL55HnG" Location="VL.CoreLib" />
   <Patch Id="GHBEL9ZpPbVNHpPIqz81Mi">
     <Canvas Id="NXN4R3LoGy8OUuJ16YIQTO" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -17,11 +17,6 @@
         <Canvas Id="KPXQJ9d8V7bLO983fT2yp1" CanvasType="Group" />
         <Patch Id="C7Th8cuWdffORKq79f5drD" Name="Create" />
         <Patch Id="PPNVj2yfdRMNLU43AKU1TM" Name="Update" />
-        <!--
-
-    ************************  ************************
-
--->
         <ProcessDefinition Id="Cuaj77H0TJhMrElQMJVabL">
           <Fragment Id="OEQizvqbSiWNUyAtYw2zBi" Patch="C7Th8cuWdffORKq79f5drD" Enabled="true" />
           <Fragment Id="Lo26pB5dl5kQTIn12Fz2lr" Patch="PPNVj2yfdRMNLU43AKU1TM" Enabled="true" />
