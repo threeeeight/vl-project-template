@@ -15,7 +15,7 @@ Additionally, the `vvvv.bat` file can be used to set the environment without ope
 
 ## Packages (Packman)
 
-From vvvv 8.0 on, packs are managed by Packman and live in the system NuGet cache, not in the project. The documents reference their packs; when someone opens the project on another computer, vvvv downloads the missing ones. `NewProject.vl` references `VL.CoreLib` without a fixed version, so it uses the one that ships with the vvvv version from the batch file. Changing a pack's version needs a restart of vvvv. See [Packman](https://thegraybook.vvvv.org/reference/hde/packman.html) in the Gray Book.
+From vvvv 8.0 on, packs are managed by Packman and live in the system NuGet cache in `%USERPROFILE%\.nuget\packages`, not in the project. The documents reference their packs; when someone opens the project on another computer, vvvv downloads the missing ones. `NewProject.vl` references `VL.CoreLib` without a fixed version, so it uses the one that ships with the vvvv version from the batch file. That only works for packs that ship with vvvv: a pack from a feed needs a version, otherwise vvvv stops with `No version was provided for <pack>`. Changing a pack's version needs a restart of vvvv. See [Packman](https://thegraybook.vvvv.org/reference/hde/packman.html) in the Gray Book.
 
 The package sources are set in `nuget.config` next to `NewProject.vl`. The template lists nuget.org only; add further feeds there if the project needs them.
 
@@ -27,7 +27,7 @@ The package sources are set in `nuget.config` next to `NewProject.vl`. The templ
 dotnet nuget add source <feed-url> --name <source-name> --username <user> --password <token> --store-password-in-clear-text --configfile "$env:APPDATA\NuGet\NuGet.Config"
 ```
 
-If the source exists there already, use `dotnet nuget update source <source-name>` with the same options. A missing or expired token shows only as a warning in the vvvv log: `Search on source '<feed-url>' failed`.
+If the source exists there already, use `dotnet nuget update source <source-name>` with the same options. A missing or expired token doesn't stop vvvv from starting. As long as the packs are in the NuGet cache, nothing seems wrong; once a pack has to be downloaded from that feed, the log shows a warning and then `Unable to find package <pack>`, and the document doesn't compile. On GitHub Packages the warning reads `Your request could not be authenticated by the GitHub Packages service`.
 
 ## Structure
 
@@ -51,7 +51,7 @@ It is generally good practice to only store definitions like classes, records an
 
 https://thegraybook.vvvv.org/reference/best-practice/version-control.html#version-control-with-git
 
-### Package repositores / Git submodules
+### Package repositories / Git submodules
 
 In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. Afterwards use a Git client that supports submodules.
 
