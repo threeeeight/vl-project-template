@@ -9,7 +9,7 @@ Every project contains a main VL file `NewProject.vl` and the main entry point `
 
 The batch file starts the vvvv version the project uses and opens `NewProject.vl`. Open the project through this file every time you work on it.
 
-If the specific vvvv version cannot be found on your computer, you need to download and install it manually. Feel free to change the vvvv version in the batch file, if the project requires a different version. Just make sure that everybody working on the project is informed about this step and downloads the right version of vvvv.
+If that vvvv version isn't installed on your computer, download and install it. If the project needs a different version, change it in the batch file and tell everybody working on the project, so they install the same version.
 
 The `vvvv.bat` file starts the same vvvv version without opening a document. vvvv reads the project's `nuget.config` only once a document of the project is open.
 
@@ -54,29 +54,29 @@ vvvv starts even if the token is missing or expired, and packs that are already 
 
 ## Structure
 
-The template also contains some standard folders `assets` `rnd` `vl` and an empty placeholder file inside of each if it is empty, so that it gets picked up by Git. The placeholder file can be safely deleted, also the folder itself if it is not to be used within the project.
+The template contains the folders `assets`, `rnd` and `vl`. Each holds an empty placeholder file so that Git keeps the folder while it is empty. You can delete a placeholder once the folder has content, and delete a folder the project doesn't use.
 
-- `assets` should contain any files like images, videos, fonts that will be picked up and used by the VL application, and are not managed by an external asset provider. You might consider to organize assets by their type, so feel free to create sub folders like `images` `videos` `fonts`.
-- `rnd` should be used to save research and test patches that were developed in the scope of a project and/or showcase several possible solutions, but are not part of the project itself. Just make sure that these files are also opened in the same vvvv version as the rest of the project.
-- `vl` contains VL file dependencies that are referenced and used by the project.
+- `assets` holds images, videos, fonts and other files the VL application uses, unless they are managed by an external asset provider. Sub folders by type, such as `images`, `videos` and `fonts`, help keep it organized.
+- `rnd` holds research and test patches made for the project, for example to try out several possible solutions. They are not part of the project itself, but open them in the same vvvv version as the rest of the project.
+- `vl` holds the VL file dependencies the project references.
 
 ### Setting up a new VL project
 
-After creating a new repository based on this template, you need to manually change the name of both the main VL file and the batch file to the name of the project. Also make sure to change the name of the main entry file inside of the batch file!
+After creating a new repository from this template, rename the main VL file and the batch file after the project. Then change the name of the main VL file inside the batch file as well.
 
 ## Advanced techniques
 
 ### VL file dependencies
 
-When working on a project, it might grow and get more complex, so it would make sense to split it into more file dependencies, that are picked up by the project. A file dependency in general is just a VL file containing definitions that can be used in the main project when setting a reference to the dependency.
+As a project grows, split it into file dependencies. A file dependency is a VL file with definitions that the main project can use once it references that file.
 
-It is generally good practice to only store definitions like classes, records and process nodes inside file dependencies and not in the main VL file. The main VL file on the other hand does only call these operations on the application side, but does not store any definitions itself. Like that, we ensure modularity and exchangeability, and also open up for other contributors to projects. 
+Keep definitions such as classes, records and process nodes in file dependencies, not in the main VL file. The main VL file only uses them to build the application and holds no definitions of its own. This keeps parts of the project modular and exchangeable, and makes it easier for others to contribute.
 
-https://thegraybook.vvvv.org/reference/best-practice/version-control.html#version-control-with-git
+For working with VL files in Git, see [Version control with Git](https://thegraybook.vvvv.org/reference/best-practice/version-control.html#version-control-with-git) in the Gray Book.
 
 ### Package repositories / Git submodules
 
-In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. Afterwards use a Git client that supports submodules.
+If the project needs a VL library from source (often a fork of VL.Fuse), add it as a Git submodule in a folder called `package-repositories` inside the project, and pass that folder to vvvv in the batch file. Also list the library in `--editable-packages`, otherwise vvvv uses a precompiled version. Use a Git client that supports submodules.
 
 ```bat
 @echo off
