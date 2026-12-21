@@ -1,6 +1,6 @@
 # VL Project Template
 
-A template for VL projects (vvvv gamma 8.0), using a batch file that opens the project in a specific vvvv version.
+A template for VL projects (vvvv gamma 8.1), using a batch file that opens the project in a specific vvvv version.
 Set up for more complex and scalable projects with multiple collaborators.
 
 ## Environment
@@ -38,7 +38,7 @@ Packs that ship with vvvv have a fixed version per vvvv release, so they are pin
 
 ### Migrating a project from the 7.x template
 
-Projects made from the earlier template keep their packs in a `nugets` folder and pass `--nuget-path` in their batch files. To move such a project to 8.0, remove `--nuget-path "%~dp0nugets"` from `NewProject.bat` and `vvvv.bat`, delete the `nugets` folder (and remove it from Git), and add `nuget.config` from this template. On the first start vvvv downloads the referenced packs into the NuGet cache. Pin the versions the project relied on as described above.
+Projects made from the earlier template keep their packs in a `nugets` folder and pass `--nuget-path` in their batch files. To move such a project to vvvv 8.x, remove `--nuget-path "%~dp0nugets"` from `NewProject.bat` and `vvvv.bat`, delete the `nugets` folder (and remove it from Git), and add `nuget.config` from this template. On the first start vvvv downloads the referenced packs into the NuGet cache. Pin the versions the project relied on as described above.
 
 ### Private feeds
 
@@ -77,7 +77,6 @@ https://thegraybook.vvvv.org/reference/best-practice/version-control.html#versio
 In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. (Since vvvv 8.0, opening a document that belongs to a pack makes that pack editable on its own; the flag is still needed when the pack is only used from the project's documents.) Afterwards use a Git client that supports submodules.
 
 ```bat
-timeout 3
-start "" "C:\Program Files\vvvv\vvvv_gamma_8.0-win-x64\vvvv.exe" --allowmultiple --package-repositories "%~dp0package-repositories" --editable-packages VL.Fuse --open "%~dp0NewProject.vl"
+start "" "C:\Program Files\vvvv\vvvv_gamma_8.1-win-x64\vvvv.exe" --allowmultiple --package-repositories "%~dp0package-repositories" --editable-packages VL.Fuse --open "%~dp0NewProject.vl"
 exit
 ```
