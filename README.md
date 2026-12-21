@@ -77,6 +77,7 @@ https://thegraybook.vvvv.org/reference/best-practice/version-control.html#versio
 In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. (Since vvvv 8.0, opening a document that belongs to a pack makes that pack editable on its own; the flag is still needed when the pack is only used from the project's documents.) Afterwards use a Git client that supports submodules.
 
 ```bat
+timeout 3
 start "" "C:\Program Files\vvvv\vvvv_gamma_8.1-win-x64\vvvv.exe" --allowmultiple --package-repositories "%~dp0package-repositories" --editable-packages VL.Fuse --open "%~dp0NewProject.vl"
 exit
 ```
