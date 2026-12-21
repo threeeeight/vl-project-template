@@ -1,13 +1,9 @@
-# vvvv .v4p backup files
-*~.xml
-
 # vvvv .vl temp files
 .vl/
 
-# Dynamic plugins .dll
-/lib/
+# Build output
 bin/
+obj/
 
 # Other
-obj/
 .vs/
