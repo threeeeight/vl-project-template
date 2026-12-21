@@ -11,13 +11,34 @@ The batch file starts the vvvv version the project uses and opens `NewProject.vl
 
 If the specific vvvv version can not be found on your computer, you need to download and install it manually. Feel free to change the vvvv version in the batch file, if the project requires a different version. Just make sure that everybody working on the project is informed about this step and downloads the right version of vvvv.
 
-Additionally, the `vvvv.bat` file can be used to set the environment without opening a default project file.
+Additionally, the `vvvv.bat` file starts the same vvvv version without opening a document. Without a document vvvv doesn't pick up the project's `nuget.config`, so feeds listed only there are not available until you open a document of the project.
 
 ## Packages (Packman)
 
 From vvvv 8.0 on, packs are managed by Packman and live in the system NuGet cache in `%USERPROFILE%\.nuget\packages`, not in the project. The documents reference their packs; when someone opens the project on another computer, vvvv downloads the missing ones. `NewProject.vl` references `VL.CoreLib` without a fixed version, so it uses the one that ships with the vvvv version from the batch file. That only works for packs that ship with vvvv: a pack from a feed needs a version, otherwise vvvv stops with `No version was provided for <pack>`. Changing a pack's version needs a restart of vvvv. See [Packman](https://thegraybook.vvvv.org/reference/hde/packman.html) in the Gray Book.
 
 The package sources are set in `nuget.config` next to `NewProject.vl`. The template lists nuget.org only; add further feeds there if the project needs them.
+
+### Pinning pack versions
+
+To make sure everybody working on the project uses the same versions of the packs that don't ship with vvvv, set them centrally in a `Directory.Packages.props` next to `NewProject.vl` (or in a parent folder) and commit it:
+
+```xml
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="VL.Fuse" Version="1.2.3" />
+  </ItemGroup>
+</Project>
+```
+
+Packs that ship with vvvv have a fixed version per vvvv release, so they are pinned by the vvvv version in the batch file. See [Project setup](https://thegraybook.vvvv.org/reference/best-practice/project-setup.html) in the Gray Book.
+
+### Migrating a project from the 7.x template
+
+Projects made from the earlier template keep their packs in a `nugets` folder and pass `--nuget-path` in their batch files. To move such a project to 8.0, remove `--nuget-path "%~dp0nugets"` from `NewProject.bat` and `vvvv.bat`, delete the `nugets` folder (and remove it from Git), and add `nuget.config` from this template. On the first start vvvv downloads the referenced packs into the NuGet cache. Pin the versions the project relied on as described above.
 
 ### Private feeds
 
@@ -53,7 +74,7 @@ https://thegraybook.vvvv.org/reference/best-practice/version-control.html#versio
 
 ### Package repositories / Git submodules
 
-In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. Afterwards use a Git client that supports submodules.
+In case your project needs to use a VL library from source (often the case when using a fork of VL.Fuse in a project), please add them to a folder called `package-repositories` inside of your project and include it in the batch file. Don’t forget to add the libraries to the `--editable-packages` flag, otherwise they will be pre-compiled in your project. (Since vvvv 8.0, opening a document that belongs to a pack makes that pack editable on its own; the flag is still needed when the pack is only used from the project's documents.) Afterwards use a Git client that supports submodules.
 
 ```bat
 timeout 3
